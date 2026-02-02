@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>منارة</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- ===== Splash Screen ===== -->
+<div id="splash" class="splash">
+  <div class="splashBox">
+    <div class="splashLogo">
+      <span class="moon">🌙</span>
+      <span class="name">منارة</span>
+    </div>
+
+    <div class="splashTag">FaresDev</div>
+
+    <div class="spinner"></div>
+
+    <div class="progressWrap">
+      <div id="progressBar" class="progressBar"></div>
+    </div>
+
+    <div class="splashSmall">جاري التحضير...</div>
+  </div>
+</div>
+  <div id="bg" class="bg bg-nature"></div>
+  <div class="overlay"></div>
+
+  <header class="topbar">
+    <button id="cityPill" class="pill" type="button">
+      <span class="pin">📍</span>
+      <span id="cityLabel">الجزائر العاصمة</span>
+    </button>
+
+    <div class="brand">
+      <span class="brandText">منارة</span>
+      <span class="moon">🌙</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- مودال اختيار المدينة -->
+    <section id="cityModal" class="modal hidden">
+      <div class="modalCard">
+        <div class="modalIcon">📍</div>
+        <h2>اختيار الولاية/المدينة</h2>
+        <p class="muted">اكتب اسم الولاية أو اختار من القائمة</p>
+
+        <div class="field">
+          <label>بحث/اسم المدينة</label>
+          <input id="cityInput" placeholder="مثال: Algiers / Oran / Constantine" />
+          <div class="muted small">ملاحظة: الأفضل تكتب بالإنجليزية %</div>
+        </div>
+
+        <div class="field">
+          <label>اختيار سريع (الجزائر)</label>
+          <select id="citySelect"></select>
+        </div>
+
+        <button id="saveCity" class="btn btnPrimary">حفظ وجلب المواقيت</button>
+        <button id="closeCity" class="btn btnGhost">إغلاق</button>
+      </div>
+    </section>
+
+    <!-- ===== الرئيسية ===== -->
+    <section id="view-home" class="view">
+      <div class="card classicCard">
+        <div class="center">
+          <div class="titleLine">الصلاة القادمة: <b id="nextName">—</b> ⏰</div>
+          <div class="bigTimer" id="nextCountdown">--:--:--</div>
+          <div class="muted2">حان وقت الأذان الساعة <span id="nextTime">—</span></div>
+        </div>
+      </div>
+
+      <div class="datePill" id="dateText">—</div>
+
+      <div id="miniTimes" class="stack"></div>
+
+      <div class="card classicCard">
+        <div class="center">
+          <div class="hTitle">🕌 التاريخ الهجري</div>
+          <div class="hDate" id="hijriText">—</div>
+        </div>
+      </div>
+      <div class="card classicCard">
+  <div class="hTitle center">🧰 أدوات سريعة</div>
+  <div class="quickTools">
+    <button class="qBtn" data-open="tool-quran">📖 القرآن</button>
+    <button class="qBtn" data-open="tool-hadith">🕌 أحاديث</button>
+    <button class="qBtn" data-open="tool-radio">🎧 مذياع</button>
+    <button class="qBtn" data-open="tool-qibla">🧭 قبلة</button>
+    <button class="qBtn" data-open="tool-tasbih">🧿 سبحة</button>
+  </div>
+</div>
+    </section>
+
+    <!-- ===== المواقيت ===== -->
+    <section id="view-times" class="view hidden">
+      <div class="card classicCard">
+        <div class="rowBetween">
+          <div>
+            <div class="hTitle">المواقيت</div>
+            <div class="muted2" id="locSmall">—</div>
+          </div>
+          <button id="refreshTimes" class="miniBtn" type="button">تحديث</button>
+        </div>
+      </div>
+
+      <div id="timesList" class="stack"></div>
+    </section>
+
+    <!-- ===== الأدوات ===== -->
+    <section id="view-tools" class="view hidden">
+      <div class="stack">
+        <button class="listItem" data-open="tool-tasbih">
+          <div class="liText">
+            <div class="liTitle">السبحة الإلكترونية 🧿</div>
+            <div class="liSub">سبحة تسبيح ذكية مع عداد</div>
+          </div>
+          <div class="liIcon">●</div><div class="liChev">‹</div>
+        </button>
+
+        <button class="listItem" data-open="tool-qibla">
+          <div class="liText">
+            <div class="liTitle">اتجاه القبلة 🧭</div>
+            <div class="liSub">البوصلة نحو الكعبة (إذا سمح الهاتف)</div>
+          </div>
+          <div class="liIcon">🧭</div><div class="liChev">‹</div>
+        </button>
+
+        <button class="listItem" data-open="tool-zakat">
+          <div class="liText">
+            <div class="liTitle">حاسبة الزكاة 💰</div>
+            <div class="liSub">احسب زكاتك بسهولة ودقة</div>
+          </div>
+          <div class="liIcon">$</div><div class="liChev">‹</div>
+        </button>
+
+        <button class="listItem" data-open="tool-ramadan">
+          <div class="liText">
+            <div class="liTitle">عداد رمضان 🌙</div>
+            <div class="liSub">الوقت المتبقي لشهر رمضان المبارك</div>
+          </div>
+          <div class="liIcon">🌙</div><div class="liChev">‹</div>
+        </button>
+
+        <button class="listItem" data-open="tool-theme">
+          <div class="liText">
+            <div class="liTitle">تخصيص المظهر 🎨</div>
+            <div class="liSub">الوضع الداكن/كلاسيكي + خلفيات</div>
+          </div>
+          <div class="liIcon">🎨</div><div class="liChev">‹</div>
+        </button>
+
+        <button class="listItem" data-open="tool-kahf">
+          <div class="liText">
+            <div class="liTitle">سورة الكهف 📖</div>
+            <div class="liSub">قراءة السورة كاملة</div>
+          </div>
+          <div class="liIcon">📖</div><div class="liChev">‹</div>
+        </button>
+
+        <button class="listItem" data-open="tool-notif">
+          <div class="liText">
+            <div class="liTitle">اختيار الإشعارات 🔔</div>
+            <div class="liSub">جرّب صوت الأذان</div>
+          </div>
+          <div class="liIcon">🔔</div><div class="liChev">‹</div>
+        </button>
+        <button class="listItem" data-open="tool-quran">
+  <div class="liText">
+    <div class="liTitle">القرآن الكريم 📖</div>
+    <div class="liSub">جميع السور من الفاتحة حتى الإخلاص</div>
+  </div>
+  <div class="liIcon">ق</div><div class="liChev">‹</div>
+</button>
+
+<button class="listItem" data-open="tool-hadith">
+  <div class="liText">
+    <div class="liTitle">أحاديث نبوية ﷺ 🕌</div>
+    <div class="liSub">مختارات يومية (وتقدر تزيد)</div>
+  </div>
+  <div class="liIcon">ﷺ</div><div class="liChev">‹</div>
+</button>
+<button class="listItem" data-open="tool-ramadan-plan">
+  <div class="liText">
+    <div class="liTitle">برنامج رمضان اليومي ✅</div>
+    <div class="liSub">ورد • تراويح • صدقة • أذكار • دعاء الإفطار</div>
+  </div>
+  <div class="liIcon">✅</div><div class="liChev">‹</div>
+</button>
+<button class="listItem" data-open="tool-khatma">
+  <div class="liText">
+    <div class="liTitle">ختمة رمضان 📖✅</div>
+    <div class="liSub">خطة 30/20/10 يوم + ورد يومي + حفظ التقدم</div>
+  </div>
+  <div class="liIcon">📖</div><div class="liChev">‹</div>
+</button>
+<button class="listItem" data-open="tool-hisn">
+  <div class="liText">
+    <div class="liTitle">🛡️ حصن المسلم</div>
+    <div class="liSub">أذكار وأدعية لكل الحالات + بحث</div>
+  </div>
+  <div class="liIcon">🛡️</div><div class="liChev">‹</div>
+</button>
+
+<button class="listItem" data-open="tool-ramadan-dua">
+  <div class="liText">
+    <div class="liTitle">🤲 أدعية رمضان</div>
+    <div class="liSub">إفطار • سحور • تراويح • قيام • ليلة القدر</div>
+  </div>
+  <div class="liIcon">🤲</div><div class="liChev">‹</div>
+</button>
+
+<button class="listItem" data-open="tool-adhan-alerts">
+  <div class="liText">
+    <div class="liTitle">🔔 تنبيه قبل الأذان</div>
+    <div class="liSub">5/10/15 دقيقة + اختيار الصلوات</div>
+  </div>
+  <div class="liIcon">🔔</div><div class="liChev">‹</div>
+</button>
+<button class="listItem" data-open="tool-radio">
+  <div class="liText">
+    <div class="liTitle">مذياع بث مباشر 🎧</div>
+    <div class="liSub">شغّل بث قرآن/سور برابط مباشر</div>
+  </div>
+  <div class="liIcon">🎧</div><div class="liChev">‹</div>
+</button>
+<button class="listItem" data-open="tool-about">
+  <div class="liText">
+    <div class="liTitle">ℹ️ عن منارة</div>
+    <div class="liSub">تعريف بالتطبيق + تواصل مع المطور</div>
+  </div>
+  <div class="liIcon">i</div><div class="liChev">‹</div>
+</button>
+      </div>
+    </section>
+
+    <!-- ===== الوصفات ===== -->
+    <section id="view-recipes" class="view hidden">
+      <div class="card classicCard">
+        <div class="hTitle">🍽️ وصفات رمضانية</div>
+      </div>
+      <div id="recipesGrid" class="recipesGrid"></div>
+    </section>
+
+    <!-- ===== الأذكار ===== -->
+    <section id="view-adhkar" class="view hidden">
+      <div class="tabs">
+        <button class="tab active" data-tab="morning">أذكار الصباح ☀️</button>
+        <button class="tab" data-tab="evening">أذكار المساء 🌙</button>
+        <button class="tab" data-tab="after">بعد الصلاة 🙏</button>
+      </div>
+      <div id="adhkarList" class="adhkarStack"></div>
+    </section>
+
+    <!-- ===== صفحة داخلية للأدوات ===== -->
+    <section id="view-toolpage" class="view hidden">
+      <button id="backBtn" class="backBtn">‹ رجوع</button>
+      <div id="toolContent"></div>
+    </section>
+
+  </main>
+
+  <nav class="bottomNav">
+    <button class="navItem active" data-go="view-home"><div class="navIcon">🏠</div><div class="navTxt">الرئيسية</div></button>
+    <button class="navItem" data-go="view-times"><div class="navIcon">🕒</div><div class="navTxt">المواقيت</div></button>
+    <button class="navItem" data-go="view-tools"><div class="navIcon">🧰</div><div class="navTxt">الأدوات</div></button>
+    <button class="navItem" data-go="view-recipes"><div class="navIcon">🍽️</div><div class="navTxt">وصفات</div></button>
+    <button class="navItem" data-go="view-adhkar"><div class="navIcon">🤲</div><div class="navTxt">الأذكار</div></button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
